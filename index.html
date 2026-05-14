@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Cineantropométrica - Rural In Forma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Avaliação Cineantropométrica</h1>
+        <h2>Projeto In Forma Rural</h2>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="coluna-form">
+                <fieldset>
+                    <legend>Dados Pessoais</legend>
+                    <div class="form-group">
+                        <label for="data-avaliacao">Data:</label>
+                        <input type="date" id="data-avaliacao">
+                    </div>
+                    <div class="form-group">
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="genero">Gênero:</label>
+                        <select id="genero">
+                            <option value="feminino">Feminino</option>
+                            <option value="masculino">Masculino</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="idade">Idade (anos):</label>
+                        <input type="number" id="idade" placeholder="Ex: 41">
+                    </div>
+                    <div class="form-group">
+                        <label for="estatura">Estatura (cm):</label>
+                        <input type="number" id="estatura" step="0.1" placeholder="Ex: 157.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="peso">Peso (kg):</label>
+                        <input type="number" id="peso" step="0.1" placeholder="Ex: 59.5">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Dobras Cutâneas (mm)</legend>
+                    <div class="form-group">
+                        <label for="dc-dobra1" id="label-dobra1">Tríceps:</label>
+                        <input type="number" id="dc-dobra1" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="dc-dobra2" id="label-dobra2">Supraíliaca:</label>
+                        <input type="number" id="dc-dobra2" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="dc-coxa">Coxa Média:</label>
+                        <input type="number" id="dc-coxa" step="0.1">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Circunferências (cm)</legend>
+                    <div class="form-group">
+                        <label for="circ-abdomen">Abdômen:</label>
+                        <input type="number" id="circ-abdomen" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="circ-cintura">Cintura:</label>
+                        <input type="number" id="circ-cintura" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="circ-quadril">Quadril:</label>
+                        <input type="number" id="circ-quadril" step="0.1">
+                    </div>
+                </fieldset>
+                
+                <fieldset>
+                    <legend>Diâmetros Ósseos (cm)</legend>
+                    <div class="form-group">
+                        <label for="diam-biestiloide">Punho (Biestilóide):</label>
+                        <input type="number" id="diam-biestiloide" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="diam-bicondiliano">Fêmur (Bicondiliano):</label>
+                        <input type="number" id="diam-bicondiliano" step="0.1">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Testes Funcionais</legend>
+                    <div class="form-group">
+                        <label for="banco-wells">Banco de Wells (cm):</label>
+                        <input type="number" id="banco-wells" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="din-mao">Dinamômetro Mão (kg):</label>
+                        <input type="number" id="din-mao" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="din-lombar">Dinamômetro Lombar (kg):</label>
+                        <input type="number" id="din-lombar" step="0.1">
+                    </div>
+                </fieldset>
+
+                <button type="button" id="calcular-btn">CALCULAR AVALIAÇÃO</button>
+            </div>
+
+            <div class="coluna-resultados">
+                <h3>Relatório de Resultados</h3>
+                
+                <div id="cabecalho-relatorio" style="display: none; margin-bottom: 20px; border-bottom: 2px solid #ddd; padding-bottom: 10px;">
+                    <p><strong>Aluno(a):</strong> <span id="rel-nome">--</span></p>
+                    <p><strong>Data:</strong> <span id="rel-data">--</span> | <strong>Idade:</strong> <span id="rel-idade">--</span></p>
+                </div>
+
+                <div class="resultado-item">
+                    <strong>IMC:</strong>
+                    <span><span id="res-imc">--</span> <small id="class-imc"></small></span>
+                </div>
+                <div class="resultado-item">
+                    <strong>RCQ (Cintura/Quadril):</strong>
+                    <span id="res-rcq">--</span>
+                </div>
+                
+                <h4>Composição Corporal</h4>
+                
+                <div class="grafico-box">
+                    <div class="grafico-header">
+                        <span>% de Gordura:</span>
+                        <strong id="res-gordura-val">--%</strong>
+                    </div>
+                    <div class="grafico-barra-fundo">
+                        <div class="grafico-barra-progresso" id="grafico-barra"></div>
+                    </div>
+                    <div class="grafico-legenda">
+                        <small>Classificação: <strong id="grafico-texto">--</strong></small>
+                    </div>
+                </div>
+
+                <div class="resultado-item">
+                    <strong>Massa Gorda:</strong>
+                    <span id="res-peso-gordura">-- kg</span>
+                </div>
+                <div class="resultado-item">
+                    <strong>Massa Muscular:</strong>
+                    <span id="res-peso-muscular">-- kg</span>
+                </div>
+                <div class="resultado-item">
+                    <strong>Massa Óssea:</strong>
+                    <span id="res-peso-osseo">-- kg</span>
+                </div>
+                <div class="resultado-item">
+                    <strong>Massa Residual:</strong>
+                    <span id="res-peso-residual">-- kg</span>
+                </div>
+                <div class="resultado-item">
+                    <strong>Massa Magra Total:</strong>
+                    <span id="res-peso-magro">-- kg</span>
+                </div>
+
+                <h4>Metabolismo</h4>
+                <div class="resultado-item">
+                    <strong>TMB (Mifflin):</strong>
+                    <span id="res-tmb-mifflin">-- kcal</span>
+                </div>
+                <div class="resultado-item">
+                    <strong>TMB (Harris):</strong>
+                    <span id="res-tmb-harris">-- kcal</span>
+                </div>
+
+                <h4>Funcional</h4>
+                <div class="resultado-item">
+                    <strong>Força Rel. Mão:</strong>
+                    <span id="res-forca-mao">--</span>
+                </div>
+                <div class="resultado-item">
+                    <strong>Força Rel. Lombar:</strong>
+                    <span id="res-forca-lombar">--</span>
+                </div>
+
+                <button type="button" id="imprimir-btn" style="display: none;">🖨️ IMPRIMIR RELATÓRIO</button>
+
+                <div class="assinatura-box" style="display: none;">
+                    <br><br><br>
+                    <div style="border-top: 1px solid #000; width: 60%; margin: 0 auto; text-align: center; padding-top: 5px;">
+                        Avaliador Responsável
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
